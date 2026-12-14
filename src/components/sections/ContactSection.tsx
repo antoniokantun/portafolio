@@ -1,28 +1,24 @@
-'use client';
-import { motion } from 'framer-motion';
+import { Mail } from 'lucide-react';
 
 export const ContactSection = () => {
-  const email = "tony13.aekc@gmail.com";
+  const email = 'tony13.aekc@gmail.com';
+
   return (
-    <section id="contact" className="py-20">
-      <div className="max-w-4xl mx-auto px-4 text-center">
-        <h2 className="text-3xl font-bold mb-8">
-          <span className="text-teal-500">Contacta</span> Conmigo
+    <section id="contact" className="contact-section">
+      <div className="section-inner">
+        <h2 className="section-heading gsap-reveal">
+          <span>Contacta</span> Conmigo
         </h2>
-        <p className="text-gray-400 mb-8">
+        <p className="gsap-reveal">
           Me encantaría formar parte de tu equipo y contribuir con nuevas ideas.
         </p>
-        <p className="text-gray-600 mb-6">
-          Correo electrónico: <span className="text-teal-500">{email}</span>
+        <p className="contact-email gsap-reveal">
+          Correo electrónico: <span>{email}</span>
         </p>
-        <motion.a
-          href="mailto:tony13.aekc@gmail.com"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="inline-block px-8 py-3 bg-teal-500 text-white rounded-lg font-semibold shadow-lg hover:bg-teal-600 transition-colors"
-        >
+        <a className="contact-button gsap-reveal" href={`mailto:${email}`}>
+          <Mail className="mr-2 h-5 w-5" aria-hidden="true" />
           Enviar Mensaje
-        </motion.a>
+        </a>
       </div>
     </section>
   );

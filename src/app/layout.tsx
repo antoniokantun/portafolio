@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { PortfolioParticlesProvider } from "@/components/PortfolioParticlesProvider";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -14,6 +15,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  title: "AEKC | Portafolio",
 };
 
 export default function RootLayout({
@@ -22,11 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <PortfolioParticlesProvider>{children}</PortfolioParticlesProvider>
       </body>
     </html>
   );

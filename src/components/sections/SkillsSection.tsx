@@ -1,20 +1,22 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import {
   Users,
   MessagesSquare,
   Brain,
+  Sparkles,
   LucideIcon
 } from 'lucide-react';
 
 interface TechIconProps {
+  icon: string;
   name: string;
 }
 
 interface TechnicalSkill {
-  icon: string;
-  color: string;
+  name: string;
+  icon: string | LucideIcon;
+  color?: string;
 }
 
 interface SoftSkill {
@@ -29,15 +31,16 @@ interface SkillCategory {
   skills: TechnicalSkill[] | SoftSkill[];
 }
 
-const TechIcon = ({ name }: TechIconProps) => {
+const TechIcon = ({ icon, name }: TechIconProps) => {
   return (
     <div className="w-8 h-8 relative">
       <Image 
-        src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`}
+        src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${icon}/${icon}-original.svg`}
         alt={`${name} icon`}
         width={32}
         height={32}
         className="object-contain"
+        title={name}
       />
     </div>
   );
@@ -48,34 +51,55 @@ const SkillsSection = () => {
     {
       title: 'Frontend',
       skills: [
-        { icon: 'html5', color: '#E34F26' },
-        { icon: 'css3', color: '#1572B6' },
-        { icon: 'javascript', color: '#F7DF1E' },
-        { icon: 'react', color: '#61DAFB' },
-        { icon: 'bootstrap', color: '#7952B3' },
-        { icon: 'tailwindcss', color: '#38B2AC' }
+        { name: 'HTML', icon: 'html5' },
+        { name: 'CSS', icon: 'css3' },
+        { name: 'JavaScript', icon: 'javascript' },
+        { name: 'TypeScript', icon: 'typescript' },
+        { name: 'React', icon: 'react' },
+        { name: 'Bootstrap', icon: 'bootstrap' },
+        { name: 'Tailwind CSS', icon: 'tailwindcss' },
       ]
     },
     {
       title: 'Backend',
       skills: [
-        { icon: 'php', color: '#777BB4' },
-        { icon: 'python', color: '#3776AB' },
-        { icon: 'csharp', color: '#239120' }, 
-        { icon: 'nodejs', color: '#339933' },
-        { icon: 'express', color: '#000000' },
-        { icon: 'laravel', color: '#FF2D20' },
-        { icon: 'mysql', color: '#4479A1' },
-        { icon: 'postgresql', color: '#4169E1' },
+        { name: 'ASP.NET', icon: 'dotnetcore' },
+        { name: 'C#', icon: 'csharp' },
+        { name: 'PHP', icon: 'php' },
+        { name: 'Python', icon: 'python' },
+        { name: 'Node.js', icon: 'nodejs' },
+        { name: 'Express JS', icon: 'express' },
+        { name: 'Laravel', icon: 'laravel' },
+        { name: 'Livewire', icon: 'livewire' },
+      ]
+    },
+    {
+      title: 'Bases de datos',
+      skills: [
+        { name: 'MySQL', icon: 'mysql' },
+        { name: 'SQL Server', icon: 'microsoftsqlserver' },
+        { name: 'PostgreSQL', icon: 'postgresql' },
       ]
     },
     {
       title: 'Herramientas',
       skills: [
-        { icon: 'git', color: '#F05032' },
-        { icon: 'github', color: '#181717' },
-        { icon: 'vscode', color: '#007ACC' },
-        { icon: 'postman', color: '#FF6C37' }
+        { name: 'Git', icon: 'git' },
+        { name: 'GitHub', icon: 'github' },
+        { name: 'VS Code', icon: 'vscode' },
+        { name: 'Postman', icon: 'postman' },
+        { name: 'Figma', icon: 'figma' },
+        { name: 'Docker', icon: 'docker' },
+      ]
+    },
+    {
+      title: 'CMS, móvil y nube',
+      skills: [
+        { name: 'WordPress', icon: 'wordpress' },
+        { name: 'Flutter', icon: 'flutter' },
+        { name: 'Dart', icon: 'dart' },
+        { name: 'Firebase', icon: 'firebase' },
+        { name: 'Gemini API', icon: Sparkles, color: '#8B5CF6' },
       ]
     },
     {
@@ -83,65 +107,66 @@ const SkillsSection = () => {
       skills: [
         { name: 'Trabajo en equipo', icon: Users, color: '#FF6B6B', isLucide: true },
         { name: 'Comunicación', icon: MessagesSquare, color: '#4CAF50', isLucide: true },
-        { name: 'Proactividad', icon: Brain, color: '#9C27B0', isLucide: true }
+        { name: 'Proactividad', icon: Brain, color: '#9C27B0', isLucide: true },
       ]
     }
   ];
 
   const isSoftSkillsCategory = (skills: TechnicalSkill[] | SoftSkill[]): skills is SoftSkill[] => {
-    return 'name' in (skills[0] || {});
+    return 'isLucide' in (skills[0] || {});
   };
 
   return (
-    <section id="skill" className="py-20 bg-gray-900">
-      <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">
+    <section id="skill" className="portfolio-section skills-section">
+      <div className="section-inner">
+        <h2 className="section-heading gsap-reveal">
           <span className="text-teal-500">Mis</span> Habilidades
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((category, index) => (
+        <div className="skills-grid">
+          {skillCategories.map((category) => (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.2 }}
-              className="bg-gray-800 p-6 rounded-xl hover:shadow-xl transition-shadow duration-300"
+              className="skill-card gsap-reveal"
             >
-              <h3 className="text-xl font-semibold mb-6 text-teal-500">
-                {category.title}
-              </h3>
+              <h3>{category.title}</h3>
               {isSoftSkillsCategory(category.skills) ? (
-                <div className="grid gap-4">
+                <div className="soft-skills">
                   {category.skills.map((skill) => (
                     <motion.div
                       key={skill.name}
-                      className="flex items-center gap-4 group"
+                      className="soft-skill"
                       whileHover={{ x: 5 }}
                     >
-                      <div className="p-2 rounded-lg bg-gray-700/50 group-hover:bg-gray-700 transition-colors duration-300">
+                      <div className="soft-skill-icon">
                         <skill.icon 
-                          className="w-6 h-6 transition-transform duration-300 group-hover:scale-110"
+                          className="w-6 h-6"
                           style={{ color: skill.color }}
                         />
                       </div>
-                      <span className="text-gray-400 group-hover:text-teal-500 transition-colors duration-300">
-                        {skill.name}
-                      </span>
+                      <span>{skill.name}</span>
                     </motion.div>
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-3 gap-4">
+                <div className="tech-skills">
                   {category.skills.map((skill) => (
                     <motion.div
-                      key={skill.icon}
-                      className="flex justify-center items-center"
+                      key={skill.name}
+                      className="tech-skill"
+                      title={skill.name}
                       whileHover={{ scale: 1.1 }}
                     >
-                      <div className="p-2 rounded-lg bg-gray-700/50 hover:bg-gray-700 transition-colors duration-300">
-                        <TechIcon name={skill.icon} />
-                      </div>
+                      {typeof skill.icon === 'string' ? (
+                        <TechIcon icon={skill.icon} name={skill.name} />
+                      ) : (
+                        <div className="tech-icon-fallback">
+                          <skill.icon
+                            aria-hidden="true"
+                            style={{ color: skill.color }}
+                          />
+                        </div>
+                      )}
+                      <span className="tech-skill-name">{skill.name}</span>
                     </motion.div>
                   ))}
                 </div>

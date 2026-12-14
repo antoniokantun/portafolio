@@ -1,169 +1,199 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+'use client';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Briefcase,
-  Calendar,
-  MapPin,
   Building2,
+  Calendar,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  MapPin,
 } from 'lucide-react';
 
-interface Experience {
+interface PortfolioEntry {
+  id: string;
   title: string;
-  company: string;
-  location?: string;
-  period: string;
-  type: string;
-  resumen: string;
-  description: string[];
+  summary: string;
+  description?: string[];
   skills: string[];
 }
 
-const ExperienceSection = () => {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+interface ProfessionalExperience extends PortfolioEntry {
+  company: string;
+  role: string;
+  period: string;
+  location?: string;
+}
 
-  const experiences: Experience[] = [
-    {
-      title: "Aplicacion web de gestión de presupuestos y cotizaciones",
-      company: "Cancun Express Rent a Car - Pasantía",
-      location: "Cancún, México",
-      period: "Mayo 2024 - Agosto 2024",
-      type: "Pasantía",
-      resumen: "Trabajé en el desarrollo de una aplicación web para gestionar presupuestos, cotizaciones de artículos automovilísticos. Esto fue algo de lo que hice:",
-      description: [
-        "Participé en el diseño e implementación de las interfaces del frontend, asegurando una experiencia de usuario intuitiva y eficiente.",
-        "Diseñé e implementé módulos funcionales para cotizaciones, ventas, clientes, productos, administradores y configuracion.", 
-        "Participé en la estructuración de una base de datos robusta en MySQL para garantizar su escalabilidad.",
-      ],
-      skills: ["Laravel", "PHP", "TailwindCSS", "MySQL", "Git"]
-    },
-    {
-      title: "Aplicación web Carmanage",
-      company: "Proyecto Personal",
-      period: "Enero 2024 - Marzo 2024",
-      type: "Proyecto Personal",
-      resumen: "Desarrollé un sistema de gestión de flotillas dedicados a la renta de autos. La plataforma centraliza la administración de vehículos, reservas, contratos, mantenimientos, seguros. Esto fue algo de lo que hice:",
-      description: [
-        "Diseñé e implementé módulos de gestión para registrar y administrar vehículos, reservas, contratos y mantenimientos, lo que permitió a los usuarios gestionar sus operaciones de manera centralizada y eficiente.",
-        "Apliqué una arquitectura de cebolla (Onion Architecture) en el backend para garantizar una estructura modular y flexible, promoviendo la escalabilidad y el mantenimiento del sistema.",
-        "Implementé autenticación y autorización de usuarios mediante JWT (JSON Web Tokens), asegurando un acceso seguro y controlado a la plataforma, tanto para administradores como para los socios.",
-      ],
-      skills: ["React", "TailwindCSS", ".NET", "MySQL", "Git"]
-    },
-    {
-      title: "Tienda en línea",
-      company: "Proyecto Personal",
-      period: "Enero 2023 - Marzo 2023",
-      type: "Proyecto Personal",
-      resumen: "Desarrolle un e-commerce especializado en productos para el bienestar mental y emocional, desde libros de autoayuda hasta artículos para terapia y meditación. Algunas de mis contribuciones fueron los siguientes:",
-      description: [
-        "Diseñé e implementé un módulo de catálogo de productos para facilitar la navegación y búsqueda de artículos.",
-        "Creé una landing page atractiva y optimizada para captar la atención de los usuarios.",
-        "Implementé un sistema de login para la autenticación de usuarios y gestión de cuentas.",
-        "Desarrollé el proceso de checkout con integración para pagos a través de PayPal.",
-      ],
-      skills: ["React", "TailwindCSS", "Express.js", "MySQL", "Git"]
-    }
-  ];
+const professionalExperiences: ProfessionalExperience[] = [
+  {
+    id: 'cancun-express',
+    title: 'Aplicación web de gestión de cotizaciones, ventas e inventario',
+    company: 'Cancun Express Rent a Car',
+    role: 'Desarrollador Web (Estadías Profesionales)',
+    period: 'Mayo 2024 - Agosto 2024',
+    location: 'Cancún, México',
+    summary:
+      'Desarrollé una aplicación web para la gestión de cotizaciones, ventas e inventario de productos de autopartes. Utilicé Laravel con Livewire para el desarrollo del frontend dinámico y MySQL para la gestión de la base de datos.',
+    description: [
+      'Participé en el diseño e implementación de las interfaces del frontend, asegurando una experiencia de usuario intuitiva y eficiente.',
+      'Diseñé e implementé módulos funcionales para cotizaciones, ventas, clientes, productos, administradores y configuración.',
+      'Participé en la estructuración de una base de datos en MySQL.',
+    ],
+    skills: ['Laravel', 'Livewire', 'PHP', 'Tailwind CSS', 'MySQL', 'Git'],
+  },
+  {
+    id: 'bwe-agency',
+    title: 'Plugin de recomendación inmobiliaria para MBM Investments',
+    company: 'BWE Agency',
+    role: 'Desarrollador Web (Estadías Profesionales)',
+    period: 'Enero 2026 - Marzo 2026',
+    summary:
+      'Desarrollé un plugin a medida para WordPress enfocado en recomendar departamentos y casas residenciales. Permite filtrar opciones según las necesidades del usuario mediante lógica de negocio en PHP y una interfaz integrada con WordPress.',
+    skills: ['WordPress', 'PHP', 'HTML', 'CSS', 'JavaScript'],
+  },
+];
 
-  const toggleExpansion = (index: number) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
-  };
+const academicProjects: PortfolioEntry[] = [
+  {
+    id: 'carmanage',
+    title: 'Aplicación web Carmanage',
+    summary:
+      'Desarrollé un sistema de gestión de flotillas dedicados a la renta de autos. La plataforma centraliza la administración de vehículos, reservas, contratos, mantenimientos y seguros.',
+    description: [
+      'Diseñé e implementé módulos de gestión para registrar y administrar vehículos, reservas, contratos y mantenimientos, lo que permitió a los usuarios gestionar sus operaciones de manera centralizada y eficiente.',
+      'Apliqué una arquitectura de cebolla (Onion Architecture) en el backend para garantizar una estructura modular y flexible, promoviendo la escalabilidad y el mantenimiento del sistema.',
+      'Implementé autenticación y autorización de usuarios mediante JWT (JSON Web Tokens), asegurando un acceso seguro y controlado a la plataforma, tanto para administradores como para los socios.',
+    ],
+    skills: ['React', 'Tailwind CSS', '.NET', 'MySQL', 'Git'],
+  },
+  {
+    id: 'bookify',
+    title: 'Bookify — Sistema de gestión de préstamos de libros',
+    summary:
+      'Desarrollé una aplicación web para automatizar el catálogo de libros, préstamos, devoluciones y control de usuarios. Implementé la arquitectura MVC conectada a SQL Server, con control de permisos y seguimiento en tiempo real, y vistas web responsivas para la operación de bibliotecas.',
+    skills: ['C#', 'ASP.NET', 'MVC', 'SQL Server', 'HTML', 'Tailwind CSS'],
+  },
+  {
+    id: 'dogni',
+    title: 'Dogni — Aplicación móvil',
+    summary:
+      'Desarrollé una aplicación móvil multiplataforma para gestionar donaciones a refugios de animales rescatados. Integra Firebase para la autenticación y una funcionalidad de inteligencia artificial con la API de Gemini (Nano Banana) para transformar fotografías de mascotas en avatares animados.',
+    skills: ['Flutter', 'Dart', 'Firebase', 'Gemini API'],
+  },
+];
+
+interface EntryCardProps {
+  entry: PortfolioEntry;
+  professional?: ProfessionalExperience;
+}
+
+const EntryCard = ({ entry, professional }: EntryCardProps) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const detailsId = `details-${entry.id}`;
 
   return (
-    <section id="experience" className="py-20 bg-gray-900">
-      <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">
+    <article className="experience-card gsap-reveal">
+      <h4>{entry.title}</h4>
+
+      {professional && (
+        <div className="experience-meta">
+          <span>
+            <Building2 aria-hidden="true" />
+            {professional.company}
+          </span>
+          <span>
+            <Briefcase aria-hidden="true" />
+            {professional.role}
+          </span>
+          <span>
+            <Calendar aria-hidden="true" />
+            {professional.period}
+          </span>
+          {professional.location && (
+            <span>
+              <MapPin aria-hidden="true" />
+              {professional.location}
+            </span>
+          )}
+        </div>
+      )}
+
+      <p className="entry-summary">{entry.summary}</p>
+      <div className="experience-tags" aria-label="Tecnologías">
+        {entry.skills.map((skill) => (
+          <span key={skill}>{skill}</span>
+        ))}
+      </div>
+
+      {entry.description && (
+        <>
+          <button
+            type="button"
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="experience-toggle"
+            aria-expanded={isExpanded}
+            aria-controls={detailsId}
+          >
+            {isExpanded ? (
+              <>Ver menos <ChevronUp className="w-4 h-4" /></>
+            ) : (
+              <>Ver más <ChevronDown className="w-4 h-4" /></>
+            )}
+          </button>
+
+          <AnimatePresence>
+            {isExpanded && (
+              <motion.div
+                id={detailsId}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3 }}
+                className="experience-details"
+              >
+                <ul>
+                  {entry.description.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </>
+      )}
+    </article>
+  );
+};
+
+const ExperienceSection = () => {
+  return (
+    <section id="experience" className="portfolio-section experience-section">
+      <div className="section-inner">
+        <h2 className="section-heading gsap-reveal">
           <span className="text-teal-500">Mi</span> Experiencia
         </h2>
 
-        <div className="space-y-8">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.2 }}
-              className="relative"
-            >
-              <div className="bg-gray-800 rounded-xl p-6 ml-12 relative hover:shadow-xl transition-shadow duration-300">
-                <div className="absolute -left-8 top-8 bg-teal-500 rounded-full p-3">
-                  <Briefcase className="w-6 h-6 text-white" />
-                </div>
+        <div className="experience-group">
+          <h3 className="experience-group-heading gsap-reveal">Experiencia profesional</h3>
+          <div className="experience-list">
+            {professionalExperiences.map((experience) => (
+              <EntryCard
+                key={experience.id}
+                entry={experience}
+                professional={experience}
+              />
+            ))}
+          </div>
+        </div>
 
-                <div className="flex justify-between items-start flex-wrap gap-4 mb-4">
-                  <div>
-                    <h3 className="text-xl font-semibold text-teal-500">
-                      {exp.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-gray-400 mt-1">
-                      <Building2 className="w-4 h-4" />
-                      <span>{exp.company}</span>
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-gray-400">
-                      <Calendar className="w-4 h-4" />
-                      <span>{exp.period}</span>
-                    </div>
-                    {index === 0 && exp.location && (
-                      <div className="flex items-center gap-2 text-gray-400">
-                        <MapPin className="w-4 h-4" />
-                        <span>{exp.location}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => toggleExpansion(index)}
-                  className="flex items-center gap-2 text-teal-500 hover:text-teal-400 transition-colors mt-2"
-                >
-                  {expandedIndex === index ? (
-                    <>Ver menos <ChevronUp className="w-4 h-4" /></>
-                  ) : (
-                    <>Ver más <ChevronDown className="w-4 h-4" /></>
-                  )}
-                </button>
-
-                <AnimatePresence>
-                  {expandedIndex === index && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-4 space-y-4">
-                        <p className="text-gray-400">{exp.resumen}</p>
-                        <ul className="space-y-2 text-gray-400">
-                          {exp.description.map((item, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <span className="min-w-1.5 h-1.5 rounded-full bg-teal-500 mt-2" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="flex flex-wrap gap-2">
-                          {exp.skills.map((skill) => (
-                            <span
-                              key={skill}
-                              className="px-3 py-1 bg-gray-700 text-teal-500 rounded-full text-sm"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          ))}
+        <div className="experience-group">
+          <h3 className="experience-group-heading gsap-reveal">Proyectos académicos</h3>
+          <div className="experience-list">
+            {academicProjects.map((project) => (
+              <EntryCard key={project.id} entry={project} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
